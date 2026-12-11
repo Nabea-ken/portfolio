@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { navLinks, site } from "../data/content";
+import { useActiveSection } from "../hooks/useActiveSection";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const activeHref = useActiveSection();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -24,7 +26,13 @@ export function Nav() {
           <ul className="nav__links">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <a
+                  href={link.href}
+                  aria-current={activeHref === link.href ? "page" : undefined}
+                  className={activeHref === link.href ? "is-active" : undefined}
+                >
+                  {link.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -50,7 +58,12 @@ export function Nav() {
         <ul>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={close}>
+              <a
+                href={link.href}
+                onClick={close}
+                aria-current={activeHref === link.href ? "page" : undefined}
+                className={activeHref === link.href ? "is-active" : undefined}
+              >
                 {link.label}
               </a>
             </li>

@@ -9,6 +9,9 @@ export function Contact() {
         <p className="contact__lead">
           Open to software development roles and freelance web projects. Based in Nairobi (UTC+3).
         </p>
+        <a className="btn btn--contact" href={`mailto:${site.email}`}>
+          Email Ken
+        </a>
         <ul className="contact__list">
           <li>
             <span className="contact__label">Email</span>

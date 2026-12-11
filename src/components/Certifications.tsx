@@ -1,4 +1,4 @@
-import { certifications } from "../data/content";
+import { certificationGroups } from "../data/content";
 
 export function Certifications() {
   return (
@@ -7,20 +7,25 @@ export function Certifications() {
         <p className="section__eyebrow">Credentials</p>
         <h2 className="section__title">Certifications</h2>
         <div className="certs">
-          {certifications.map((cert) => (
-            <article className="cert" key={cert.title}>
-              <h3 className="cert__title">
-                {cert.href ? (
-                  <a href={cert.href} target="_blank" rel="noreferrer">
-                    {cert.title}
-                  </a>
-                ) : (
-                  cert.title
-                )}
+          {certificationGroups.map((group) => (
+            <article className="cert-group" key={group.org + group.year}>
+              <h3 className="cert-group__heading">
+                {group.org}
+                <span className="cert-group__year"> · {group.year}</span>
               </h3>
-              <p className="cert__meta">
-                {cert.org} · {cert.year}
-              </p>
+              <ul className="cert-group__list">
+                {group.items.map((item) => (
+                  <li key={item.title}>
+                    {item.href ? (
+                      <a href={item.href} target="_blank" rel="noreferrer">
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
