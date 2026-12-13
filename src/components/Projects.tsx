@@ -21,6 +21,9 @@ function ProjectBlock({ project, compact = false }: { project: Project; compact?
         {project.status === "wip" ? (
           <p className="project__status">In progress</p>
         ) : null}
+        {project.status === "live" ? (
+          <p className="project__status">Live</p>
+        ) : null}
       </div>
 
       <p className="project__tagline">{project.tagline}</p>

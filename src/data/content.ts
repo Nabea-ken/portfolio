@@ -22,6 +22,7 @@ export const navLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#certs", label: "Certs" },
+  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
@@ -31,7 +32,7 @@ export const hero = {
     "Software developer in Nairobi supporting Kenya’s National Treasury eGP programme and shipping web apps with React, Node, Django, and PostgreSQL since January 2024.",
   ctas: [
     { href: "#projects", label: "View projects", kind: "primary" as const },
-    { href: "/Ken-Mugambi-Nabea-CV-General.pdf", label: "Download CV", kind: "secondary" as const, download: true },
+    { href: site.cvPath, label: "Download CV", kind: "secondary" as const, download: true },
     { href: "#contact", label: "Contact", kind: "ghost" as const },
   ],
 };
@@ -84,7 +85,7 @@ export const projects: Project[] = [
     image: "/projects/myduka.png",
     imageAlt: "My Duka homepage — manage your duka smarter hero",
     stack: ["Django", "PostgreSQL", "Bootstrap", "M-Pesa Daraja", "Waitress"],
-    meta: "Client delivery · 2025 – Present",
+    meta: "Client delivery · 2025 – Present · private deployment",
     featured: true,
     status: "live",
     bullets: [
@@ -273,9 +274,18 @@ export const certificationGroups: CertGroup[] = [
         title: "Core Generative AI Skills",
         href: "/certs/core-generative-ai.pdf",
       },
-      { title: "Introduction to Modern AI" },
-      { title: "Optimizing Generative AI" },
-      { title: "Digital Safety and Security Awareness" },
+      {
+        title: "Introduction to Modern AI",
+        href: "/certs/intro-to-modern-ai.pdf",
+      },
+      {
+        title: "Optimizing Generative AI",
+        href: "/certs/optimizing-generative-ai.pdf",
+      },
+      {
+        title: "Digital Safety and Security Awareness",
+        href: "/certs/digital-safety.pdf",
+      },
     ],
   },
   {
@@ -296,13 +306,21 @@ export const certificationGroups: CertGroup[] = [
         title: "Application Security Analyst Mastery Award for Students",
         href: "/certs/ibm-app-security.pdf",
       },
-      { title: "Big Data Developer Mastery Award" },
+      {
+        title: "Big Data Developer Mastery Award",
+        href: "/certs/ibm-big-data.pdf",
+      },
     ],
   },
   {
     org: "KICC, Nairobi",
     year: "2026",
-    items: [{ title: "CyberWeek Africa — Certificate of Participation" }],
+    items: [
+      {
+        title: "CyberWeek Africa — Certificate of Participation",
+        href: "/certs/cyberweek-africa-2026.jpg",
+      },
+    ],
   },
 ];
 
