@@ -81,7 +81,8 @@ export const projects: Project[] = [
   {
     name: "My Duka POS",
     tagline: "Point of sale and stock for a client shop",
-    repoUrl: "https://github.com/Nabea-ken/MyDuka",
+    image: "/projects/myduka.png",
+    imageAlt: "My Duka homepage — manage your duka smarter hero",
     stack: ["Django", "PostgreSQL", "Bootstrap", "M-Pesa Daraja", "Waitress"],
     meta: "Client delivery · 2025 – Present",
     featured: true,
